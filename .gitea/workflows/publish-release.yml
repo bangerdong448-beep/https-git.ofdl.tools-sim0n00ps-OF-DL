@@ -49,9 +49,9 @@ jobs:
           echo "➤ Creating folder for CDM"
           mkdir -p cdm/devices/chrome_1610
 
-          echo "➤ Copying ffmpeg from system folder"
-          cp /opt/ffmpeg/ffmpeg-*/bin/ffmpeg.exe .
-          cp /opt/ffmpeg/ffmpeg-*/LICENSE LICENSE.ffmpeg
+          echo "➤ Copying ffmpeg from user folder"
+          cp /home/rhys/ffmpeg/ffmpeg-7.1.1-essentials_build/bin/ffmpeg.exe .
+          cp /home/rhys/ffmpeg/ffmpeg-7.1.1-essentials_build/LICENSE LICENSE.ffmpeg
 
           echo "➤ Creating release zip"
           zip ../OFDLV${{ steps.version.outputs.version }}.zip OF\ DL.exe e_sqlite3.dll rules.json config.conf cdm ffmpeg.exe LICENSE.ffmpeg
