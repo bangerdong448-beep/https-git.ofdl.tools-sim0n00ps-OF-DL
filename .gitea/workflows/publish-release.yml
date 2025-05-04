@@ -57,20 +57,14 @@ jobs:
           zip ../OFDLV${{ steps.version.outputs.version }}.zip OF\ DL.exe e_sqlite3.dll rules.json config.conf cdm ffmpeg.exe LICENSE.ffmpeg
           cd ..
 
-      - name: Create Gitea release
-        uses: ./.gitea-actions/create-release
+      - name: Create release and upload artifact
+        uses: ./.gitea-actions/gitea-release-action
         with:
-          tag_name: ${{ gitea.ref }}
-          release_name: ${{ steps.version.outputs.version }}
+          files: ./OFDLV${{ steps.version.outputs.version }}.zip
+          tag: ${{ gitea.ref }}
+          title: ${{ steps.version.outputs.version }}
           draft: true
-          prerelease: false
         env:
           GITEA_TOKEN: ${{ secrets.GITEA_TOKEN }}
           GITEA_REPOSITORY: ${{ gitea.repository }}
           GITEA_SERVER_URL: ${{ gitea.server_url }}
-
-      - name: Upload release artifact
-        uses: ./.gitea-actions/gitea-upload-artifact
-        with:
-          name: OFDLV${{ steps.version.outputs.version }}.zip
-          path: ./OFDLV${{ steps.version.outputs.version }}.zip
