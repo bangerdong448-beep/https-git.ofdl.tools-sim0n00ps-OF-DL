@@ -70,7 +70,8 @@ jobs:
           GITEA_SERVER_URL: ${{ gitea.server_url }}
 
       - name: Debug upload URL
-        run: echo "Upload URL: ${{ steps.create-release.outputs.upload_url }}"
+        run: |
+          echo "Upload URL: ${{ steps.create-release.outputs.upload_url }}"
 
       - name: Upload release asset
         uses: ./.gitea-actions/upload-release-asset
