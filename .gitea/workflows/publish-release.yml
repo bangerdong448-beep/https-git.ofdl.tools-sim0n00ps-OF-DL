@@ -69,16 +69,8 @@ jobs:
           GITEA_REPOSITORY: ${{ gitea.repository }}
           GITEA_SERVER_URL: ${{ gitea.server_url }}
 
-      - name: Debug upload URL
-        run: |
-          echo "Upload URL: ${{ steps.create-release.outputs.upload_url }}"
-
-      - name: Upload release asset
-        uses: ./.gitea-actions/upload-release-asset
+      - name: Upload release artifact
+        uses: gitea/actions/gitea-upload-artifact@v1
         with:
-          upload_url: ${{ steps.create-release.outputs.upload_url }}
-          asset_path: ./OFDLV${{ steps.version.outputs.version }}.zip
-          asset_name: OFDLV${{ steps.version.outputs.version }}.zip
-          asset_content_type: application/zip
-        env:
-          GITEA_TOKEN: ${{ secrets.GITEA_TOKEN }}
+          name: OFDLV${{ steps.version.outputs.version }}.zip
+          path: ./OFDLV${{ steps.version.outputs.version }}.zip

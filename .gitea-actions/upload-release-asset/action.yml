@@ -1,22 +1,5 @@
-name: 'Upload Release Asset to Gitea'
-description: 'Upload a file to a Gitea release'
-inputs:
-  upload_url:
-    description: 'The upload URL from the release creation step'
-    required: true
-  asset_path:
-    description: 'Path to the file to upload'
-    required: true
-  asset_name:
-    description: 'Name of the uploaded file'
-    required: true
-  asset_content_type:
-    description: 'Content-Type of the file'
-    default: 'application/octet-stream'
-    required: false
-outputs:
-  upload_url:
-    description: 'The upload URL for attaching release assets'
-runs:
-  using: 'node16'
-  main: 'index.js'
+- name: Upload release artifact
+  uses: gitea/actions/gitea-upload-artifact@v1
+  with:
+    name: OFDLV${{ steps.version.outputs.version }}.zip
+    path: ./OFDLV${{ steps.version.outputs.version }}.zip
