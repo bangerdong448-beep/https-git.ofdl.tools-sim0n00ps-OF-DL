@@ -47,7 +47,7 @@ jobs:
 
           mkdir -p cdm/devices/chrome_1610
           wget https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip
-          unzip ffmpeg-release-essentials.zip
+          unzip -o -q ffmpeg-release-essentials.zip
           mv ffmpeg*/bin/ffmpeg.exe .
           mv ffmpeg*/LICENSE LICENSE.ffmpeg
 
