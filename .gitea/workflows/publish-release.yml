@@ -48,7 +48,7 @@ jobs:
           cd ..
 
       - name: Create Gitea release
-        uses: https://gitea.com/actions/create-release@v1
+        uses: ./.gitea-actions/create-release
         with:
           tag_name: ${{ gitea.ref }}
           release_name: ${{ steps.version.outputs.version }}
@@ -56,9 +56,11 @@ jobs:
           prerelease: false
         env:
           GITEA_TOKEN: ${{ secrets.GITEA_TOKEN }}
+          GITEA_REPOSITORY: ${{ gitea.repository }}
+          GITEA_SERVER_URL: ${{ gitea.server_url }}
 
       - name: Upload release asset
-        uses: https://gitea.com/actions/upload-release-asset@v1
+        uses: ./.gitea-actions/upload-release-asset
         with:
           upload_url: ${{ steps.create-release.outputs.upload_url }}
           asset_path: ./OFDLV${{ steps.version.outputs.version }}.zip
