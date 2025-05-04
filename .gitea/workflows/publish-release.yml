@@ -60,10 +60,10 @@ jobs:
       - name: Create release and upload artifact
         uses: ./.gitea-actions/gitea-release-action
         with:
-          files: ./OFDLV${{ steps.version.outputs.version }}.zip
           tag: ${{ gitea.ref }}
           title: ${{ steps.version.outputs.version }}
           draft: true
+          files: ./OFDLV${{ steps.version.outputs.version }}.zip
         env:
           GITEA_TOKEN: ${{ secrets.GITEA_TOKEN }}
           GITEA_REPOSITORY: ${{ gitea.repository }}
