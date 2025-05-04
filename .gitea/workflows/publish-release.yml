@@ -16,7 +16,7 @@ jobs:
       - name: Show .NET version
         run: dotnet --version
 
-      - name: Extract version
+      - name: Extract version from tag
         id: version
         run: |
           VERSION="${GITEA_REF_NAME#OFDLV}"
@@ -25,8 +25,15 @@ jobs:
 
       - name: Build for Windows and Linux
         run: |
-          dotnet publish -p:Version=${{ steps.version.outputs.version }} -p:WarningLevel=0 -c Release -r win-x86 --self-contained true -p:PublishSingleFile=true -o outwin
-          dotnet publish -p:Version=${{ steps.version.outputs.version }} -p:WarningLevel=0 -c Release -r linux-x64 --self-contained true -p:PublishSingleFile=true -o outlin
+          dotnet publish -p:Version=${{ steps.version.outputs.version }} \
+                         -p:PackageVersion=${{ steps.version.outputs.version }} \
+                         -p:WarningLevel=0 -c Release -r win-x86 \
+                         --self-contained true -p:PublishSingleFile=true -o outwin
+
+          dotnet publish -p:Version=${{ steps.version.outputs.version }} \
+                         -p:PackageVersion=${{ steps.version.outputs.version }} \
+                         -p:WarningLevel=0 -c Release -r linux-x64 \
+                         --self-contained true -p:PublishSingleFile=true -o outlin
 
       - name: Copy and patch extra files
         run: |
