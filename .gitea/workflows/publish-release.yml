@@ -19,9 +19,10 @@ jobs:
       - name: Extract version from tag
         id: version
         run: |
-          VERSION="${GITEA_REF_NAME#OFDLV}"
-          echo "Version: $VERSION"
-          echo "version=$VERSION" >> "$GITEA_OUTPUT"
+          FULL_REF="${{ gitea.ref }}"
+          TAG="${FULL_REF##refs/tags/OFDLV}"
+          echo "Version: $TAG"
+          echo "version=$TAG" >> "$GITEA_OUTPUT"
 
       - name: Build for Windows and Linux
         run: |
