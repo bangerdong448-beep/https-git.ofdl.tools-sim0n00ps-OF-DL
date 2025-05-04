@@ -16,6 +16,12 @@ jobs:
         run: |
           TAG="${{ gitea.ref##refs/tags/ }}"
           VERSION="${TAG#OFDLV}"
+
+          if [[ -z "$VERSION" ]]; then
+            echo "::error::Could not extract version from tag '$TAG'"
+            exit 1
+          fi
+
           echo "Tag: $TAG"
           echo "Version: $VERSION"
           echo "tag=$TAG" >> "$GITEA_OUTPUT"
