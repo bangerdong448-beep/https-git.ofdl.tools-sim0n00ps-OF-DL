@@ -14,6 +14,9 @@ inputs:
     description: 'Content-Type of the file'
     default: 'application/octet-stream'
     required: false
+outputs:
+  upload_url:
+    description: 'The upload URL for attaching release assets'
 runs:
   using: 'node16'
   main: 'index.js'
