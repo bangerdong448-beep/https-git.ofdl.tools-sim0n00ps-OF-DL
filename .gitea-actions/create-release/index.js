@@ -30,7 +30,10 @@ const fetch = require('node-fetch');
     }
 
     const json = await res.json();
-    core.setOutput('upload_url', json.upload_url);
+
+    // ✅ Manually construct upload URL using release ID
+    const uploadUrl = `${process.env.GITEA_SERVER_URL}/api/v1/repos/${repo}/releases/${json.id}/assets`;
+    core.setOutput('upload_url', uploadUrl);
   } catch (err) {
     core.setFailed(err.message);
   }
