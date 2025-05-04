@@ -14,19 +14,7 @@ Please refer to https://sim0n00ps.github.io/OF-DL/ for instructions on:
 - Config options
 
 # Video Tutorial
-
-
-
-
-
-
-https://github.com/user-attachments/assets/1474e85a-30df-4cf0-abf1-2ed9433f61c3
-
-
-
-
-
-
+TODO
 
 # Issues
 If you have any questions or issues please raise them on here, all I ask is that you please look back through previous issues to see if your issue or question has been fixed/answered already, it gets annoying when people create issues without checking previous issues which usually leads to me or others repeating themselves, thank you.
