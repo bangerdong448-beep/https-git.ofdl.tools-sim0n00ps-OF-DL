@@ -11,17 +11,12 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Extract tag and version
+      - name: Extract tag name and version
         id: version
         run: |
-          TAG="${{ gitea.ref##refs/tags/ }}"
+          FULL_REF="${{ gitea.ref }}"
+          TAG="${FULL_REF##refs/tags/}"
           VERSION="${TAG#OFDLV}"
-
-          if [[ -z "$VERSION" ]]; then
-            echo "::error::Could not extract version from tag '$TAG'"
-            exit 1
-          fi
-
           echo "Tag: $TAG"
           echo "Version: $VERSION"
           echo "tag=$TAG" >> "$GITEA_OUTPUT"
