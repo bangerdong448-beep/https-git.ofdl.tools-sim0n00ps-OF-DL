@@ -70,7 +70,7 @@ jobs:
           GITEA_SERVER_URL: ${{ gitea.server_url }}
 
       - name: Upload release artifact
-        uses: gitea/actions/gitea-upload-artifact@v1
+        uses: ./.gitea-actions/gitea-upload-artifact
         with:
           name: OFDLV${{ steps.version.outputs.version }}.zip
           path: ./OFDLV${{ steps.version.outputs.version }}.zip
