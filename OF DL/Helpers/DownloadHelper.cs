@@ -12,6 +12,7 @@ using OF_DL.Enumerations;
 using OF_DL.Utils;
 using Org.BouncyCastle.Asn1.Tsp;
 using Org.BouncyCastle.Asn1.X509;
+using Org.BouncyCastle.Tsp;
 using Serilog;
 using Spectre.Console;
 using System;
@@ -25,6 +26,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
+using System.Xml.Linq;
 using static OF_DL.Entities.Lists.UserList;
 using static OF_DL.Entities.Messages.Messages;
 
@@ -602,9 +604,30 @@ public class DownloadHelper : IDownloadHelper
                 decKey = decryptionKey.Substring(pos1 + 1);
             }
 
-            string tempFilename = $"{folder}{path}/{filename}_source.mp4";
+            int? streamIndex = await GetVideoStreamIndexFromMpd(url, policy, signature, kvp, downloadConfig.DownloadVideoResolution);
 
-            string parameters = $"-cenc_decryption_key {decKey} -headers \"Cookie:CloudFront-Policy={policy}; CloudFront-Signature={signature}; CloudFront-Key-Pair-Id={kvp}; {sess} Origin: https://onlyfans.com Referer: https://onlyfans.com User-Agent: {user_agent}\" -y -i \"{url}\" -codec copy \"{tempFilename}\"";
+            if (streamIndex == null)
+                throw new Exception($"Could not find video stream for resolution {downloadConfig.DownloadVideoResolution}");
+
+            string tempFilename;
+
+            switch (downloadConfig.DownloadVideoResolution)
+            {
+                case VideoResolution.source:
+                    tempFilename = $"{folder}{path}/{filename}_source.mp4";
+                    break;
+                case VideoResolution._240:
+                    tempFilename = $"{folder}{path}/{filename}_240.mp4";
+                    break;
+                case VideoResolution._720:
+                    tempFilename = $"{folder}{path}/{filename}_720.mp4";
+                    break;
+                default:
+                    tempFilename = $"{folder}{path}/{filename}_source.mp4";
+                    break;
+            } 
+
+            string parameters = $"-cenc_decryption_key {decKey} -headers \"Cookie:CloudFront-Policy={policy}; CloudFront-Signature={signature}; CloudFront-Key-Pair-Id={kvp}; {sess} Origin: https://onlyfans.com Referer: https://onlyfans.com User-Agent: {user_agent}\" -y -i \"{url}\" -map 0:v:{streamIndex} -map 0:a? -codec copy \"{tempFilename}\"";
 
             Log.Debug($"Calling FFMPEG with Parameters: {parameters}");
 
@@ -1787,4 +1810,45 @@ public class DownloadHelper : IDownloadHelper
         return false;
     }
     #endregion
+
+    private async Task <int?> GetVideoStreamIndexFromMpd(string mpdUrl, string policy, string signature, string kvp, VideoResolution resolution)
+    {
+        HttpClient client = new();
+        HttpRequestMessage request = new(HttpMethod.Get, mpdUrl);
+        request.Headers.Add("user-agent", auth.USER_AGENT);
+        request.Headers.Add("Accept", "*/*");
+        request.Headers.Add("Cookie", $"CloudFront-Policy={policy}; CloudFront-Signature={signature}; CloudFront-Key-Pair-Id={kvp}; {auth.COOKIE};");
+        using (var response = await client.SendAsync(request))
+        {
+            response.EnsureSuccessStatusCode();
+            var body = await response.Content.ReadAsStringAsync();
+            XDocument doc = XDocument.Parse(body);
+            XNamespace ns = "urn:mpeg:dash:schema:mpd:2011";
+            XNamespace cenc = "urn:mpeg:cenc:2013";
+            var videoAdaptationSet = doc
+            .Descendants(ns + "AdaptationSet")
+            .FirstOrDefault(e => (string)e.Attribute("mimeType") == "video/mp4");
+
+            if (videoAdaptationSet == null)
+                return null;
+
+            string targetHeight = resolution switch
+            {
+                VideoResolution._240 => "240",
+                VideoResolution._720 => "720",
+                VideoResolution.source => "1280",
+                _ => throw new ArgumentOutOfRangeException(nameof(resolution))
+            };
+
+            var representations = videoAdaptationSet.Elements(ns + "Representation").ToList();
+
+            for (int i = 0; i < representations.Count; i++)
+            {
+                if ((string)representations[i].Attribute("height") == targetHeight)
+                    return i; // this is the index FFmpeg will use for `-map 0:v:{i}`
+            }
+        }
+
+        return null;
+    }
 }

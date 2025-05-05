@@ -150,10 +150,10 @@ namespace OF_DL.Entities.Post
         public class VideoSources
         {
             [JsonProperty("720")]
-            public object _720 { get; set; }
+            public string _720 { get; set; }
 
             [JsonProperty("240")]
-            public object _240 { get; set; }
+            public string _240 { get; set; }
         }
         public class Dash
         {

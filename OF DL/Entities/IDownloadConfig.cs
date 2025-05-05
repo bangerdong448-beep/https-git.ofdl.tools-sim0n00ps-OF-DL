@@ -17,6 +17,8 @@ namespace OF_DL.Entities
         bool DownloadVideos { get; set; }
         bool DownloadAudios { get; set; }
 
+        VideoResolution DownloadVideoResolution { get; set; }
+
         int? Timeout { get; set; }
         bool FolderPerPaidPost { get; set; }
         bool FolderPerPost { get; set; }

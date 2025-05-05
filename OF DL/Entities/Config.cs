@@ -100,6 +100,9 @@ namespace OF_DL.Entities
 
         [ToggleableConfig]
         public bool DisableBrowserAuth { get; set; } = false;
+
+        [JsonConverter(typeof(StringEnumConverter))]
+        public VideoResolution DownloadVideoResolution { get; set; } = VideoResolution.source;
     }
 
     public class CreatorConfig : IFileNameFormatConfig

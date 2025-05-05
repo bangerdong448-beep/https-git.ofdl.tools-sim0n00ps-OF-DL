@@ -9,6 +9,7 @@ using OF_DL.Entities.Post;
 using OF_DL.Entities.Purchased;
 using OF_DL.Entities.Stories;
 using OF_DL.Entities.Streams;
+using OF_DL.Enumerations;
 using OF_DL.Enumurations;
 using Serilog;
 using Spectre.Console;
@@ -26,6 +27,7 @@ public class APIHelper : IAPIHelper
 {
     private static readonly JsonSerializerSettings m_JsonSerializerSettings;
     private readonly IDBHelper m_DBHelper;
+    private readonly IDownloadConfig downloadConfig;
     private readonly Auth auth;
     private static DateTime? cachedDynamicRulesExpiration;
     private static DynamicRules? cachedDynamicRules;
@@ -42,6 +44,7 @@ public class APIHelper : IAPIHelper
     {
         this.auth = auth;
         m_DBHelper = new DBHelper(downloadConfig);
+        this.downloadConfig = downloadConfig;
     }
 
 
@@ -1130,29 +1133,51 @@ public class APIHelper : IAPIHelper
                         }
                         if (medium.canView && medium.files?.drm == null)
                         {
-                            if (medium.files!.full != null && !string.IsNullOrEmpty(medium.files!.full.url))
+                            switch (downloadConfig.DownloadVideoResolution)
                             {
-                                if (!medium.files!.full.url.Contains("upload"))
-                                {
-                                    if (!singlePostCollection.SinglePosts.ContainsKey(medium.id))
+                                case VideoResolution.source:
+                                    if (medium.files!.full != null && !string.IsNullOrEmpty(medium.files!.full.url))
                                     {
-                                        await m_DBHelper.AddMedia(folder, medium.id, singlePost.id, medium.files!.full.url, null, null, null, "Posts", medium.type == "photo" ? "Images" : (medium.type == "video" || medium.type == "gif" ? "Videos" : (medium.type == "audio" ? "Audios" : null)), postPreviewIds.Contains((long)medium.id) ? true : false, false, null);
-                                        singlePostCollection.SinglePosts.Add(medium.id, medium.files!.full.url);
-                                        singlePostCollection.SinglePostMedia.Add(medium);
+                                        if (!medium.files!.full.url.Contains("upload"))
+                                        {
+                                            if (!singlePostCollection.SinglePosts.ContainsKey(medium.id))
+                                            {
+                                                await m_DBHelper.AddMedia(folder, medium.id, singlePost.id, medium.files!.full.url, null, null, null, "Posts", medium.type == "photo" ? "Images" : (medium.type == "video" || medium.type == "gif" ? "Videos" : (medium.type == "audio" ? "Audios" : null)), postPreviewIds.Contains((long)medium.id) ? true : false, false, null);
+                                                singlePostCollection.SinglePosts.Add(medium.id, medium.files!.full.url);
+                                                singlePostCollection.SinglePostMedia.Add(medium);
+                                            }
+                                        }
                                     }
-                                }
-                            }
-                            else if (medium.files.preview != null && medium.files!.full == null)
-                            {
-                                if (!medium.files.preview.url.Contains("upload"))
-                                {
-                                    if (!singlePostCollection.SinglePosts.ContainsKey(medium.id))
+                                    break;
+                                case VideoResolution._240:
+                                    if(medium.videoSources != null)
                                     {
-                                        await m_DBHelper.AddMedia(folder, medium.id, singlePost.id, medium.files.preview.url, null, null, null, "Posts", medium.type == "photo" ? "Images" : (medium.type == "video" || medium.type == "gif" ? "Videos" : (medium.type == "audio" ? "Audios" : null)), postPreviewIds.Contains((long)medium.id) ? true : false, false, null);
-                                        singlePostCollection.SinglePosts.Add(medium.id, medium.files.preview.url);
-                                        singlePostCollection.SinglePostMedia.Add(medium);
+                                        if (!string.IsNullOrEmpty(medium.videoSources._240))
+                                        {
+                                            if (!singlePostCollection.SinglePosts.ContainsKey(medium.id))
+                                            {
+                                                await m_DBHelper.AddMedia(folder, medium.id, singlePost.id, medium.videoSources._240, null, null, null, "Posts", medium.type == "photo" ? "Images" : (medium.type == "video" || medium.type == "gif" ? "Videos" : (medium.type == "audio" ? "Audios" : null)), postPreviewIds.Contains((long)medium.id) ? true : false, false, null);
+                                                singlePostCollection.SinglePosts.Add(medium.id, medium.videoSources._240);
+                                                singlePostCollection.SinglePostMedia.Add(medium);
+                                            }
+                                        }
                                     }
-                                }
+                                    break;
+                                case VideoResolution._720:
+                                    if (medium.videoSources != null)
+                                    {
+                                        if (!string.IsNullOrEmpty(medium.videoSources._720))
+                                        {
+                                            if (!singlePostCollection.SinglePosts.ContainsKey(medium.id))
+                                            {
+                                                await m_DBHelper.AddMedia(folder, medium.id, singlePost.id, medium.videoSources._720, null, null, null, "Posts", medium.type == "photo" ? "Images" : (medium.type == "video" || medium.type == "gif" ? "Videos" : (medium.type == "audio" ? "Audios" : null)), postPreviewIds.Contains((long)medium.id) ? true : false, false, null);
+                                                singlePostCollection.SinglePosts.Add(medium.id, medium.videoSources._720);
+                                                singlePostCollection.SinglePostMedia.Add(medium);
+                                            }
+                                        }
+                                    }
+                                    break;
+                                
                             }
                         }
                         else if (medium.canView && medium.files != null && medium.files.drm != null)
@@ -1163,6 +1188,18 @@ public class APIHelper : IAPIHelper
                                 {
                                     await m_DBHelper.AddMedia(folder, medium.id, singlePost.id, medium.files.drm.manifest.dash, null, null, null, "Posts", medium.type == "photo" ? "Images" : (medium.type == "video" || medium.type == "gif" ? "Videos" : (medium.type == "audio" ? "Audios" : null)), postPreviewIds.Contains((long)medium.id) ? true : false, false, null);
                                     singlePostCollection.SinglePosts.Add(medium.id, $"{medium.files.drm.manifest.dash},{medium.files.drm.signature.dash.CloudFrontPolicy},{medium.files.drm.signature.dash.CloudFrontSignature},{medium.files.drm.signature.dash.CloudFrontKeyPairId},{medium.id},{singlePost.id}");
+                                    singlePostCollection.SinglePostMedia.Add(medium);
+                                }
+                            }
+                        }
+                        else if (medium.files.preview != null && medium.files!.full == null)
+                        {
+                            if (!medium.files.preview.url.Contains("upload"))
+                            {
+                                if (!singlePostCollection.SinglePosts.ContainsKey(medium.id))
+                                {
+                                    await m_DBHelper.AddMedia(folder, medium.id, singlePost.id, medium.files.preview.url, null, null, null, "Posts", medium.type == "photo" ? "Images" : (medium.type == "video" || medium.type == "gif" ? "Videos" : (medium.type == "audio" ? "Audios" : null)), postPreviewIds.Contains((long)medium.id) ? true : false, false, null);
+                                    singlePostCollection.SinglePosts.Add(medium.id, medium.files.preview.url);
                                     singlePostCollection.SinglePostMedia.Add(medium);
                                 }
                             }
