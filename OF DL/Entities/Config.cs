@@ -97,6 +97,9 @@ namespace OF_DL.Entities
 
         [ToggleableConfig]
         public bool IgnoreOwnMessages { get; set; } = false;
+
+        [ToggleableConfig]
+        public bool DisableBrowserAuth { get; set; } = false;
     }
 
     public class CreatorConfig : IFileNameFormatConfig
