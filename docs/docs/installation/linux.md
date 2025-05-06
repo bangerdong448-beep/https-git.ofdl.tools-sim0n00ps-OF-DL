@@ -27,7 +27,7 @@ sudo apt-get install libicu-dev
 - Clone the repo
 
 ```bash
-git clone https://github.com/sim0n00ps/OF-DL.git
+git clone https://git.ofdl.tools/sim0n00ps/OF-DL.git
 cd 'OF-DL'
 ```
 
