@@ -368,3 +368,6 @@ FodyWeavers.xsd
 
 # Allow node_modules inside custom actions
 !.gitea-actions/**/node_modules/
+
+# venv
+venv/
