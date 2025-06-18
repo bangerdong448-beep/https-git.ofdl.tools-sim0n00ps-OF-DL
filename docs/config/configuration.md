@@ -3,6 +3,9 @@
 The `config.conf` file contains all the options you can change. Click on a configuration option below for more
 information about what it does, its default value, and the allowed values.
 
+- Auth
+    - [DisableBrowserAuth](/config/all-configuration-options#disablebrowserauth)
+
 - External
     - [FFmpegPath](/config/all-configuration-options#ffmpegpath)
 
