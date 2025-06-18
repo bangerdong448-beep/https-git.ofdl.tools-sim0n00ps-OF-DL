@@ -34,7 +34,7 @@ dotnet publish -p:Version=%VERSION% -c Release
 cd 'OF DL/bin/Release/net8.0'
 ```
 
-- Download the windows release as described on [here](/docs/installation/windows#installation).
+- Download the windows release as described on [here](/installation/windows#installation).
 - Add the `config.json` and `rules.json` files as well as the `cdm` folder to the `OF DL/bin/Release/net8.0` folder.
 
 - Run the application
