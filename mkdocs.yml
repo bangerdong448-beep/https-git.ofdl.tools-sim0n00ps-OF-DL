@@ -1,5 +1,19 @@
 site_name: OF-DL Docs
 site_url: https://docs.ofdl.tools
+nav:
+  - Home: index.md
+  - Running the Program: running-the-program.md
+  - Config:
+    - Authentication: config/auth.md
+    - CDM (optional, but recommended): config/cdm.md
+    - Configuration: config/configuration.md
+    - All Configuration Options: config/all-configuration-options.md
+    - Custom Filename Formats: config/custom-filename-formats.md
+  - Installation:
+    - Windows: installation/windows.md
+    - macOS: installation/macos.md
+    - Linux: installation/linux.md
+    - Docker: installation/docker.md
 theme:
   name: material
   features:
@@ -20,14 +34,14 @@ theme:
   palette:
     - scheme: default
       toggle:
-        icon: material/toggle-switch-off-outline 
+        icon: material/toggle-switch-off-outline
         name: Switch to dark mode
       primary: dark-blue
       accent: white
-    - scheme: slate 
+    - scheme: slate
       toggle:
         icon: material/toggle-switch
-        name: Switch to light mode    
+        name: Switch to light mode
       primary: dark-blue
       accent: white
   font:
