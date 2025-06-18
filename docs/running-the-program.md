@@ -1,8 +1,4 @@
-﻿---
-sidebar_position: 3
----
-
-# Running the Program
+﻿# Running the Program
 
 Once you are happy you have filled everything in [auth.json](/config/auth) correctly, you can double click OF-DL.exe and you should see a command prompt window appear, it should look something like this:
 

@@ -1,8 +1,4 @@
-﻿---
-sidebar_position: 4
----
-
-# macOS
+﻿# macOS
 
 macOS releases of OF-DL are not available at this time, however you can run OF-DL on macOS using Docker.
 Please refer to the [Docker](/installation/docker) page for instructions on how to run OF-DL in a Docker container.

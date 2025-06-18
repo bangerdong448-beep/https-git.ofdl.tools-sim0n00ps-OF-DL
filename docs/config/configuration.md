@@ -1,7 +1,3 @@
----
-sidebar_position: 2
----
-
 # Configuration
 
 The `config.conf` file contains all the options you can change. Click on a configuration option below for more

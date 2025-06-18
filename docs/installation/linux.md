@@ -1,8 +1,4 @@
-﻿---
-sidebar_position: 3
----
-
-# Linux
+﻿# Linux
 
 A Linux release of OF-DL is not available at this time, however you can run OF-DL on Linux using Docker.
 Please refer to the [Docker](/installation/docker) page for instructions on how to run OF-DL in a Docker container.

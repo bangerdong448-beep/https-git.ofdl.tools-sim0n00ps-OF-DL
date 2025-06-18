@@ -1,7 +1,3 @@
----
-sidebar_position: 1
----
-
 # Authentication
 
 ## Current Method (versions >= 1.9.0)
