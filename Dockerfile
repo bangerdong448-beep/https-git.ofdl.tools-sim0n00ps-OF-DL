@@ -1,9 +1,6 @@
-FROM alpine:3.20 AS build
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
 
 ARG VERSION
-
-RUN apk --no-cache --repository community add \
-      dotnet8-sdk
 
 # Copy source code
 COPY ["OF DL.sln", "/src/OF DL.sln"]
@@ -21,21 +18,24 @@ RUN /src/out/OF\ DL --non-interactive || true && \
       mv /src/updated_config.conf /src/config.conf
 
 
-FROM alpine:3.20 AS final
+FROM mcr.microsoft.com/dotnet/runtime:8.0 AS final
 
 # Install dependencies
-RUN apk --no-cache --repository community add \
-      bash \
+RUN apt-get update \
+    && apt-get install -y \
       tini \
-      dotnet8-runtime \
       ffmpeg \
-      udev \
-      ttf-freefont \
-      chromium \
       supervisor \
       xvfb \
       x11vnc \
-      novnc
+      novnc \
+      npm \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN npx playwright install --with-deps chromium
+
+RUN apt-get remove --purge -y npm \
+    && apt-get autoremove -y
 
 # Redirect webroot to vnc.html instead of displaying directory listing
 RUN echo "<!DOCTYPE html><html><head><meta http-equiv=\"Refresh\" content=\"0; url='vnc.html'\" /></head><body></body></html>" > /usr/share/novnc/index.html
@@ -57,10 +57,9 @@ RUN chmod +x /app/entrypoint.sh
 ENV DISPLAY=:0.0 \
 	DISPLAY_WIDTH=1024 \
 	DISPLAY_HEIGHT=768 \
-	OFDL_PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium \
 	OFDL_DOCKER=true
 
 EXPOSE 8080
 WORKDIR /config
-ENTRYPOINT ["/sbin/tini", "--"]
+ENTRYPOINT ["/usr/bin/tini", "--"]
 CMD ["/app/entrypoint.sh"]
