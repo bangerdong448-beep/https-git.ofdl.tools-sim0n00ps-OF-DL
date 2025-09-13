@@ -103,6 +103,10 @@ namespace OF_DL.Entities
 
         [JsonConverter(typeof(StringEnumConverter))]
         public VideoResolution DownloadVideoResolution { get; set; } = VideoResolution.source;
+
+        // When enabled, post/message text is stored as-is without XML stripping.
+        [ToggleableConfig]
+        public bool DisableTextSanitization { get; set; } = false;
     }
 
     public class CreatorConfig : IFileNameFormatConfig
