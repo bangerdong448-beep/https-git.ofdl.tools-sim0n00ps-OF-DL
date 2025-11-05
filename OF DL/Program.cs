@@ -983,7 +983,7 @@ public class Program
 			}
 			else if (hasSelectedUsersKVP.Key && hasSelectedUsersKVP.Value != null && hasSelectedUsersKVP.Value.ContainsKey("PurchasedTab"))
 			{
-				Dictionary<string, int> purchasedTabUsers = await m_ApiHelper.GetPurchasedTabUsers("/posts/paid", Config, users);
+				Dictionary<string, int> purchasedTabUsers = await m_ApiHelper.GetPurchasedTabUsers("/posts/paid/all", Config, users);
 				AnsiConsole.Markup($"[red]Checking folders for Users in Purchased Tab\n[/]");
 				foreach (KeyValuePair<string, int> user in purchasedTabUsers)
 				{
@@ -1030,7 +1030,7 @@ public class Program
 
 				Log.Debug($"Download path: {p}");
 
-				List<PurchasedTabCollection> purchasedTabCollections = await m_ApiHelper.GetPurchasedTab("/posts/paid", p, Config, users);
+				List<PurchasedTabCollection> purchasedTabCollections = await m_ApiHelper.GetPurchasedTab("/posts/paid/all", p, Config, users);
 				foreach(PurchasedTabCollection purchasedTabCollection in purchasedTabCollections)
 				{
 					AnsiConsole.Markup($"[red]\nScraping Data for {purchasedTabCollection.Username}\n[/]");
