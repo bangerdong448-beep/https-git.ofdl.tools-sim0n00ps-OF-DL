@@ -20,6 +20,8 @@ information about what it does, its default value, and the allowed values.
     - [DownloadDateSelection](/config/all-configuration-options#downloaddateselection)
     - [CustomDate](/config/all-configuration-options#customdate)
     - [ShowScrapeSize](/config/all-configuration-options#showscrapesize)
+    - [DisableTextSanitization](/config/all-configuration-options#disabletextsanitization)
+    - [DownloadVideoResolution](/config/all-configuration-options#downloadvideoresolution)
     - Media
         - [DownloadAvatarHeaderPhoto](/config/all-configuration-options#downloadavatarheaderphoto)
         - [DownloadPaidPosts](/config/all-configuration-options#downloadpaidposts)
