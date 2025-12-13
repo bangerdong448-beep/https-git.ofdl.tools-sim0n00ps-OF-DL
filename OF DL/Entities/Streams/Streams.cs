@@ -17,7 +17,7 @@ namespace OF_DL.Entities.Streams
         public Counters counters { get; set; }
         public class Author
         {
-            public int id { get; set; }
+            public long id { get; set; }
             public string _view { get; set; }
         }
 
@@ -46,7 +46,7 @@ namespace OF_DL.Entities.Streams
             public string url { get; set; }
             public int width { get; set; }
             public int height { get; set; }
-            public int size { get; set; }
+            public long size { get; set; }
             public List<object> sources { get; set; }
         }
 
@@ -55,7 +55,7 @@ namespace OF_DL.Entities.Streams
             public string url { get; set; }
             public int width { get; set; }
             public int height { get; set; }
-            public int size { get; set; }
+            public long size { get; set; }
         }
 
         public class Thumb
@@ -63,7 +63,7 @@ namespace OF_DL.Entities.Streams
             public string url { get; set; }
             public int width { get; set; }
             public int height { get; set; }
-            public int size { get; set; }
+            public long size { get; set; }
         }
 
         public class Info
@@ -154,7 +154,7 @@ namespace OF_DL.Entities.Streams
         {
             public int width { get; set; }
             public int height { get; set; }
-            public int size { get; set; }
+            public long size { get; set; }
             public string url { get; set; }
         }
 
@@ -163,7 +163,7 @@ namespace OF_DL.Entities.Streams
             public string source { get; set; }
             public int width { get; set; }
             public int height { get; set; }
-            public int size { get; set; }
+            public long size { get; set; }
             public int duration { get; set; }
         }
 

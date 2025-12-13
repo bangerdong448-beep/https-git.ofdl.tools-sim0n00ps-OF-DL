@@ -14,7 +14,7 @@ namespace OF_DL.Entities
         public string? header { get; set; }
         public HeaderSize headerSize { get; set; }
         public HeaderThumbs headerThumbs { get; set; }
-        public int? id { get; set; }
+        public long? id { get; set; }
         public string name { get; set; }
         public string username { get; set; }
         public bool? canLookStory { get; set; }
@@ -124,7 +124,7 @@ namespace OF_DL.Entities
         public class Subscribe
         {
             public long? id { get; set; }
-            public int? userId { get; set; }
+            public long? userId { get; set; }
             public int? subscriberId { get; set; }
             public DateTime? date { get; set; }
             public int? duration { get; set; }
