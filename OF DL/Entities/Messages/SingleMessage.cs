@@ -81,7 +81,7 @@ namespace OF_DL.Entities.Messages
     {
         public int width { get; set; }
         public int height { get; set; }
-        public int size { get; set; }
+        public long size { get; set; }
     }
 
     public class SingleMessage

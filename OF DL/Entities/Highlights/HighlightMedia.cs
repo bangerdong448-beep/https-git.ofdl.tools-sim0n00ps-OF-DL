@@ -30,7 +30,7 @@ namespace OF_DL.Entities.Highlights
             public string url { get; set; }
             public int width { get; set; }
             public int height { get; set; }
-            public int size { get; set; }
+            public long size { get; set; }
             public List<object> sources { get; set; }
         }
 
@@ -50,7 +50,7 @@ namespace OF_DL.Entities.Highlights
 			public string url { get; set; }
 			public int width { get; set; }
 			public int height { get; set; }
-			public int size { get; set; }
+			public long size { get; set; }
 			public Sources sources { get; set; }
 		}
 
@@ -60,7 +60,7 @@ namespace OF_DL.Entities.Highlights
 			public int width { get; set; }
 			public int height { get; set; }
 			public int duration { get; set; }
-			public int size { get; set; }
+			public long size { get; set; }
 			public Sources sources { get; set; }
 		}
 
@@ -80,7 +80,7 @@ namespace OF_DL.Entities.Highlights
 			public string url { get; set; }
 			public int width { get; set; }
 			public int height { get; set; }
-			public int size { get; set; }
+			public long size { get; set; }
 			public Sources sources { get; set; }
 		}
 
@@ -102,7 +102,7 @@ namespace OF_DL.Entities.Highlights
 			public string url { get; set; }
 			public int width { get; set; }
 			public int height { get; set; }
-			public int size { get; set; }
+			public long size { get; set; }
 		}
 	}
 }

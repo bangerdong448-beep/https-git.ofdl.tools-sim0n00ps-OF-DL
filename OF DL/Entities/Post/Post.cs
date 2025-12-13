@@ -56,7 +56,7 @@ public class Post
         public string url { get; set; }
         public int width { get; set; }
         public int height { get; set; }
-        public int size { get; set; }
+        public long size { get; set; }
         public List<object> sources { get; set; }
     }
 
@@ -65,7 +65,7 @@ public class Post
         public string url { get; set; }
         public int width { get; set; }
         public int height { get; set; }
-        public int size { get; set; }
+        public long size { get; set; }
     }
 
     public class Thumb
@@ -73,7 +73,7 @@ public class Post
         public string url { get; set; }
         public int width { get; set; }
         public int height { get; set; }
-        public int size { get; set; }
+        public long size { get; set; }
     }
 
     public class Hls

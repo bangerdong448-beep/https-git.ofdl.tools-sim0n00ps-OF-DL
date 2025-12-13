@@ -85,7 +85,7 @@ namespace OF_DL.Entities.Post
             public string url { get; set; }
             public int width { get; set; }
             public int height { get; set; }
-            public int size { get; set; }
+            public long size { get; set; }
             public List<object> sources { get; set; }
         }
 
@@ -94,7 +94,7 @@ namespace OF_DL.Entities.Post
             public string url { get; set; }
             public int width { get; set; }
             public int height { get; set; }
-            public int size { get; set; }
+            public long size { get; set; }
         }
 
         public class Thumb
@@ -102,7 +102,7 @@ namespace OF_DL.Entities.Post
             public string url { get; set; }
             public int width { get; set; }
             public int height { get; set; }
-            public int size { get; set; }
+            public long size { get; set; }
         }
 
         public class Info
@@ -134,7 +134,7 @@ namespace OF_DL.Entities.Post
         {
             public int width { get; set; }
             public int height { get; set; }
-            public int size { get; set; }
+            public long size { get; set; }
             public string url { get; set; }
         }
 
@@ -143,7 +143,7 @@ namespace OF_DL.Entities.Post
             public string source { get; set; }
             public int width { get; set; }
             public int height { get; set; }
-            public int size { get; set; }
+            public long size { get; set; }
             public int duration { get; set; }
         }
 
