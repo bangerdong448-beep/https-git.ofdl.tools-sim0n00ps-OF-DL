@@ -17,7 +17,7 @@ namespace OF_DL.Entities.Archived
         public Counters counters { get; set; }
         public class Author
         {
-            public int id { get; set; }
+            public long id { get; set; }
             public string _view { get; set; }
         }
 
@@ -105,7 +105,7 @@ namespace OF_DL.Entities.Archived
         public class LinkedPost
         {
             public string responseType { get; set; }
-            public int? id { get; set; }
+            public long? id { get; set; }
             public DateTime? postedAt { get; set; }
             public string postedAtPrecise { get; set; }
             public object expiredAt { get; set; }

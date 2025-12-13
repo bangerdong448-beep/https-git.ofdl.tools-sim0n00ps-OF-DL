@@ -9,8 +9,8 @@ namespace OF_DL.Entities.Stories
 {
     public class Stories
     {
-        public int id { get; set; }
-        public int userId { get; set; }
+        public long id { get; set; }
+        public long userId { get; set; }
         public bool isWatched { get; set; }
         public bool isReady { get; set; }
         public List<Medium> media { get; set; }

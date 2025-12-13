@@ -65,7 +65,7 @@ namespace OF_DL.Entities.Messages
 
         public class FromUser
 		{
-			public int? id { get; set; }
+			public long? id { get; set; }
 			public string _view { get; set; }
 		}
 

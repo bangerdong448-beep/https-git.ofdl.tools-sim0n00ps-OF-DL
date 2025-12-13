@@ -20,7 +20,7 @@ public class Post
     public string tailMarker { get; set; }
     public class Author
     {
-        public int id { get; set; }
+        public long id { get; set; }
         public string _view { get; set; }
     }
 

@@ -17,7 +17,7 @@ namespace OF_DL.Entities.Streams
         public Counters counters { get; set; }
         public class Author
         {
-            public int id { get; set; }
+            public long id { get; set; }
             public string _view { get; set; }
         }
 

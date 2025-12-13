@@ -18,7 +18,7 @@ namespace OF_DL.Helpers
             this.auth = auth;
         }
 
-        public async Task<Dictionary<string, string>> GetFilename(object obj1, object obj2, object obj3, List<string> selectedProperties, string username, Dictionary<string, int> users = null)
+        public async Task<Dictionary<string, string>> GetFilename(object obj1, object obj2, object obj3, List<string> selectedProperties, string username, Dictionary<string, long> users = null)
         {
             Dictionary<string, string> values = new();
             Type type1 = obj1.GetType();
@@ -36,7 +36,7 @@ namespace OF_DL.Helpers
                     {
                         drmProperty = GetNestedPropertyValue(obj2, "files.drm");
                     }
-                     
+
                     if(fileProperty != null && drmProperty != null && propertyName == "mediaCreatedAt")
                     {
                         object mpdurl = GetNestedPropertyValue(obj2, "files.drm.manifest.dash");
@@ -66,7 +66,7 @@ namespace OF_DL.Helpers
                                 continue;
                             }
                         }
-                        
+
                     }
                     PropertyInfo? property = Array.Find(properties2, p => p.Name.Equals(propertyName.Replace("media", ""), StringComparison.OrdinalIgnoreCase));
                     if (property != null)
