@@ -3142,10 +3142,10 @@ public class Program
 					}
 					break;
 				case "[red]Logout and Exit[/]":
-					if (Directory.Exists("chrome-data"))
+					if (Directory.Exists("chromium-data"))
 					{
-						Log.Information("Deleting chrome-data folder");
-						Directory.Delete("chrome-data", true);
+						Log.Information("Deleting chromium-data folder");
+						Directory.Delete("chromium-data", true);
 					}
 					if (File.Exists("auth.json"))
 					{

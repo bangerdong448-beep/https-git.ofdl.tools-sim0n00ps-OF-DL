@@ -26,21 +26,32 @@ public class AuthHelper
     private const float LoginTimeout = 600000f;  // 10 minutes
     private const float FeedLoadTimeout = 60000f; // 1 minute
 
-    public async Task SetupBrowser(bool runningInDocker)
+    public Task SetupBrowser(bool runningInDocker)
     {
         if (runningInDocker)
         {
             Log.Information("Running in Docker. Disabling sandbox and GPU.");
             _options.Args = ["--no-sandbox", "--disable-setuid-sandbox", "--disable-gpu", "--disable-blink-features=AutomationControlled", "--disable-infobars"];
-        }
-        else
-        {
-            var exitCode = Microsoft.Playwright.Program.Main(new[] {"install", "--with-deps", "chromium"});
-            if (exitCode != 0)
+
+            // If chromium is already downloaded, skip installation
+            string? playwrightBrowsersPath = Environment.GetEnvironmentVariable("PLAYWRIGHT_BROWSERS_PATH");
+            IEnumerable<string> folders = Directory.GetDirectories(playwrightBrowsersPath ?? "/config/chromium")
+                .Where(folder => folder.Contains("chromium-"));
+
+            if (folders.Any())
             {
-                throw new Exception($"Playwright chromium download failed. Exited with code {exitCode}");
+                Log.Information("chromium already downloaded. Skipping install step.");
+                return Task.CompletedTask;
             }
         }
+
+        var exitCode = Microsoft.Playwright.Program.Main(["install", "--with-deps", "chromium"]);
+        if (exitCode != 0)
+        {
+            throw new Exception($"Playwright chromium download failed. Exited with code {exitCode}");
+        }
+
+        return Task.CompletedTask;
     }
 
     private async Task<string> GetBcToken(IPage page)
@@ -60,9 +71,12 @@ public class AuthHelper
             }
             catch (Exception e)
             {
-                if (e.Message.Contains("An error occurred trying to start process") && Directory.Exists(_userDataDir))
+                if ((
+                        e.Message.Contains("An error occurred trying to start process") ||
+                        e.Message.Contains("The profile appears to be in use by another Chromium process")
+                    ) && Directory.Exists(_userDataDir))
                 {
-                    Log.Error("Failed to launch browser. Deleting chrome-data directory and trying again.");
+                    Log.Error("Failed to launch browser. Deleting chromium-data directory and trying again.");
                     Directory.Delete(_userDataDir, true);
                     IPlaywright playwright = await Playwright.CreateAsync();
                     browser = await playwright.Chromium.LaunchPersistentContextAsync(_userDataDir, _options);
