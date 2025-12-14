@@ -34,7 +34,7 @@ namespace OF_DL.Entities.Lists
 
 		public class User
 		{
-			public int? id { get; set; }
+			public long? id { get; set; }
 			public string _view { get; set; }
 		}
 	}

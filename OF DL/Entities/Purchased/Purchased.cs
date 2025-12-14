@@ -13,17 +13,14 @@ namespace OF_DL.Entities.Purchased
         public List<List> list { get; set; }
         public bool hasMore { get; set; }
 
-
-  
-
         public class FromUser
         {
-            public int id { get; set; }
+            public long id { get; set; }
             public string _view { get; set; }
         }
         public class Author
         {
-            public int id { get; set; }
+            public long id { get; set; }
             public string _view { get; set; }
         }
 
@@ -81,10 +78,5 @@ namespace OF_DL.Entities.Purchased
             public string hls { get; set; }
             public string dash { get; set; }
         }
-
-   
-
-
-
     }
 }

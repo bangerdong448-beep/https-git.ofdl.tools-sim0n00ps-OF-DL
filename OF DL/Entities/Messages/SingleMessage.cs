@@ -17,7 +17,7 @@ namespace OF_DL.Entities.Messages
         public string header { get; set; }
         public HeaderSize headerSize { get; set; }
         public HeaderThumbs headerThumbs { get; set; }
-        public int? id { get; set; }
+        public long? id { get; set; }
         public string name { get; set; }
         public string username { get; set; }
         public bool canLookStory { get; set; }
@@ -81,7 +81,7 @@ namespace OF_DL.Entities.Messages
     {
         public int width { get; set; }
         public int height { get; set; }
-        public int size { get; set; }
+        public long size { get; set; }
     }
 
     public class SingleMessage

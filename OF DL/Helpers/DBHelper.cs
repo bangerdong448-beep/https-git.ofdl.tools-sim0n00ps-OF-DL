@@ -135,7 +135,7 @@ namespace OF_DL.Helpers
             }
         }
 
-        public async Task CreateUsersDB(Dictionary<string, int> users)
+        public async Task CreateUsersDB(Dictionary<string, long> users)
         {
             try
             {
@@ -150,7 +150,7 @@ namespace OF_DL.Helpers
                 }
 
                 Log.Debug("Adding missing creators");
-                foreach (KeyValuePair<string, int> user in users)
+                foreach (KeyValuePair<string, long> user in users)
                 {
                     using (SqliteCommand checkCmd = new($"SELECT user_id, username FROM users WHERE user_id = @userId;", connection))
                     {
@@ -190,7 +190,7 @@ namespace OF_DL.Helpers
             }
         }
 
-        public async Task CheckUsername(KeyValuePair<string, int> user, string path)
+        public async Task CheckUsername(KeyValuePair<string, long> user, string path)
         {
             try
             {
@@ -243,7 +243,7 @@ namespace OF_DL.Helpers
             }
         }
 
-        public async Task AddMessage(string folder, long post_id, string message_text, string price, bool is_paid, bool is_archived, DateTime created_at, int user_id)
+        public async Task AddMessage(string folder, long post_id, string message_text, string price, bool is_paid, bool is_archived, DateTime created_at, long user_id)
         {
             try
             {
@@ -495,7 +495,7 @@ namespace OF_DL.Helpers
 		                    FROM   posts AS P
 		                    INNER JOIN medias AS m
 				                    ON P.post_id = m.post_id
-		                    WHERE m.downloaded = 0 
+		                    WHERE m.downloaded = 0
 	                      )", connection);
                 var scalarValue = await cmd.ExecuteScalarAsync();
                 if(scalarValue != null && scalarValue != DBNull.Value)

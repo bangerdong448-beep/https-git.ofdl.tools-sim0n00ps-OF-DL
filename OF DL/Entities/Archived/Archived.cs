@@ -17,7 +17,7 @@ namespace OF_DL.Entities.Archived
         public Counters counters { get; set; }
         public class Author
         {
-            public int id { get; set; }
+            public long id { get; set; }
             public string _view { get; set; }
         }
 
@@ -64,7 +64,7 @@ namespace OF_DL.Entities.Archived
             public string url { get; set; }
             public int width { get; set; }
             public int height { get; set; }
-            public int size { get; set; }
+            public long size { get; set; }
             public List<object> sources { get; set; }
         }
 
@@ -73,7 +73,7 @@ namespace OF_DL.Entities.Archived
             public string url { get; set; }
             public int width { get; set; }
             public int height { get; set; }
-            public int size { get; set; }
+            public long size { get; set; }
         }
 
         public class Thumb
@@ -81,7 +81,7 @@ namespace OF_DL.Entities.Archived
             public string url { get; set; }
             public int width { get; set; }
             public int height { get; set; }
-            public int size { get; set; }
+            public long size { get; set; }
         }
 
         public class Hls
@@ -105,7 +105,7 @@ namespace OF_DL.Entities.Archived
         public class LinkedPost
         {
             public string responseType { get; set; }
-            public int? id { get; set; }
+            public long? id { get; set; }
             public DateTime? postedAt { get; set; }
             public string postedAtPrecise { get; set; }
             public object expiredAt { get; set; }

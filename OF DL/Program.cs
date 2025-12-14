@@ -116,6 +116,8 @@ public class Program
 				.CreateLogger();
 
 			AnsiConsole.Write(new FigletText("Welcome to OF-DL").Color(Color.Red));
+             AnsiConsole.Markup("Documentation: [link]https://docs.ofdl.tools/[/]\n");
+             AnsiConsole.Markup("Discord server: [link]https://discord.com/invite/6bUW8EJ53j[/]\n\n");
 
             //Remove config.json and convert to config.conf
             if (File.Exists("config.json"))
@@ -919,12 +921,12 @@ public class Program
 		do
 		{
 			DateTime startTime = DateTime.Now;
-			Dictionary<string, int> users = new();
-			Dictionary<string, int> activeSubs = await m_ApiHelper.GetActiveSubscriptions("/subscriptions/subscribes", Config.IncludeRestrictedSubscriptions, Config);
+			Dictionary<string, long> users = new();
+			Dictionary<string, long> activeSubs = await m_ApiHelper.GetActiveSubscriptions("/subscriptions/subscribes", Config.IncludeRestrictedSubscriptions, Config);
 
 			Log.Debug("Subscriptions: ");
 
-			foreach (KeyValuePair<string, int> activeSub in activeSubs)
+			foreach (KeyValuePair<string, long> activeSub in activeSubs)
 			{
 				if (!users.ContainsKey(activeSub.Key))
 				{
@@ -936,8 +938,8 @@ public class Program
 			{
 				Log.Debug("Inactive Subscriptions: ");
 
-				Dictionary<string, int> expiredSubs = await m_ApiHelper.GetExpiredSubscriptions("/subscriptions/subscribes", Config.IncludeRestrictedSubscriptions, Config);
-				foreach (KeyValuePair<string, int> expiredSub in expiredSubs)
+				Dictionary<string, long> expiredSubs = await m_ApiHelper.GetExpiredSubscriptions("/subscriptions/subscribes", Config.IncludeRestrictedSubscriptions, Config);
+				foreach (KeyValuePair<string, long> expiredSub in expiredSubs)
 				{
 					if (!users.ContainsKey(expiredSub.Key))
 					{
@@ -947,7 +949,7 @@ public class Program
 				}
 			}
 
-			Dictionary<string, int> lists = await m_ApiHelper.GetLists("/lists", Config);
+			Dictionary<string, long> lists = await m_ApiHelper.GetLists("/lists", Config);
 
 			// Remove users from the list if they are in the ignored list
 			if (!string.IsNullOrEmpty(Config.IgnoredUsersListName))
@@ -965,28 +967,28 @@ public class Program
 			}
 
 			await dBHelper.CreateUsersDB(users);
-			KeyValuePair<bool, Dictionary<string, int>> hasSelectedUsersKVP;
+			KeyValuePair<bool, Dictionary<string, long>> hasSelectedUsersKVP;
 			if(Config.NonInteractiveMode && Config.NonInteractiveModePurchasedTab)
 			{
-				hasSelectedUsersKVP = new KeyValuePair<bool, Dictionary<string, int>>(true, new Dictionary<string, int> { { "PurchasedTab", 0 } });
+				hasSelectedUsersKVP = new KeyValuePair<bool, Dictionary<string, long>>(true, new Dictionary<string, long> { { "PurchasedTab", 0 } });
 			}
 			else if (Config.NonInteractiveMode && string.IsNullOrEmpty(Config.NonInteractiveModeListName))
 			{
-				hasSelectedUsersKVP = new KeyValuePair<bool, Dictionary<string, int>>(true, users);
+				hasSelectedUsersKVP = new KeyValuePair<bool, Dictionary<string, long>>(true, users);
 			}
 			else if (Config.NonInteractiveMode && !string.IsNullOrEmpty(Config.NonInteractiveModeListName))
 			{
 				var listId = lists[Config.NonInteractiveModeListName];
 				var listUsernames = await m_ApiHelper.GetListUsers($"/lists/{listId}/users", Config) ?? [];
 				var selectedUsers = users.Where(x => listUsernames.Contains(x.Key)).Distinct().ToDictionary(x => x.Key, x => x.Value);
-				hasSelectedUsersKVP = new KeyValuePair<bool, Dictionary<string, int>>(true, selectedUsers);
+				hasSelectedUsersKVP = new KeyValuePair<bool, Dictionary<string, long>>(true, selectedUsers);
 			}
 			else
 			{
 				var userSelectionResult = await HandleUserSelection(m_ApiHelper, Config, users, lists);
 
 				Config = userSelectionResult.updatedConfig;
-				hasSelectedUsersKVP = new KeyValuePair<bool, Dictionary<string, int>>(userSelectionResult.IsExit, userSelectionResult.selectedUsers);
+				hasSelectedUsersKVP = new KeyValuePair<bool, Dictionary<string, long>>(userSelectionResult.IsExit, userSelectionResult.selectedUsers);
 			}
 
 			if (hasSelectedUsersKVP.Key && hasSelectedUsersKVP.Value != null && hasSelectedUsersKVP.Value.ContainsKey("SinglePost"))
@@ -1052,9 +1054,9 @@ public class Program
 			}
 			else if (hasSelectedUsersKVP.Key && hasSelectedUsersKVP.Value != null && hasSelectedUsersKVP.Value.ContainsKey("PurchasedTab"))
 			{
-				Dictionary<string, int> purchasedTabUsers = await m_ApiHelper.GetPurchasedTabUsers("/posts/paid/all", Config, users);
+				Dictionary<string, long> purchasedTabUsers = await m_ApiHelper.GetPurchasedTabUsers("/posts/paid/all", Config, users);
 				AnsiConsole.Markup($"[red]Checking folders for Users in Purchased Tab\n[/]");
-				foreach (KeyValuePair<string, int> user in purchasedTabUsers)
+				foreach (KeyValuePair<string, long> user in purchasedTabUsers)
 				{
 					string path = "";
 					if (!string.IsNullOrEmpty(Config.DownloadPath))
@@ -1212,7 +1214,7 @@ public class Program
 			else if (hasSelectedUsersKVP.Key && !hasSelectedUsersKVP.Value.ContainsKey("ConfigChanged"))
 			{
 				//Iterate over each user in the list of users
-				foreach (KeyValuePair<string, int> user in hasSelectedUsersKVP.Value)
+				foreach (KeyValuePair<string, long> user in hasSelectedUsersKVP.Value)
 				{
 					int paidPostCount = 0;
 					int postCount = 0;
@@ -1370,7 +1372,7 @@ public class Program
 		return combinedConfig;
 	}
 
-	private static async Task<int> DownloadPaidMessages(IDownloadContext downloadContext, KeyValuePair<bool, Dictionary<string, int>> hasSelectedUsersKVP, KeyValuePair<string, int> user, int paidMessagesCount, string path)
+	private static async Task<int> DownloadPaidMessages(IDownloadContext downloadContext, KeyValuePair<bool, Dictionary<string, long>> hasSelectedUsersKVP, KeyValuePair<string, long> user, int paidMessagesCount, string path)
 	{
 		Log.Debug($"Calling DownloadPaidMessages - {user.Key}");
 
@@ -1503,7 +1505,7 @@ public class Program
 		return paidMessagesCount;
 	}
 
-	private static async Task<int> DownloadMessages(IDownloadContext downloadContext, KeyValuePair<bool, Dictionary<string, int>> hasSelectedUsersKVP, KeyValuePair<string, int> user, int messagesCount, string path)
+	private static async Task<int> DownloadMessages(IDownloadContext downloadContext, KeyValuePair<bool, Dictionary<string, long>> hasSelectedUsersKVP, KeyValuePair<string, long> user, int messagesCount, string path)
 	{
 		Log.Debug($"Calling DownloadMessages - {user.Key}");
 
@@ -1636,7 +1638,7 @@ public class Program
 		return messagesCount;
 	}
 
-	private static async Task<int> DownloadHighlights(IDownloadContext downloadContext, KeyValuePair<string, int> user, int highlightsCount, string path)
+	private static async Task<int> DownloadHighlights(IDownloadContext downloadContext, KeyValuePair<string, long> user, int highlightsCount, string path)
 	{
 		Log.Debug($"Calling DownloadHighlights - {user.Key}");
 
@@ -1693,7 +1695,7 @@ public class Program
 		return highlightsCount;
 	}
 
-	private static async Task<int> DownloadStories(IDownloadContext downloadContext, KeyValuePair<string, int> user, int storiesCount, string path)
+	private static async Task<int> DownloadStories(IDownloadContext downloadContext, KeyValuePair<string, long> user, int storiesCount, string path)
 	{
 		Log.Debug($"Calling DownloadStories - {user.Key}");
 
@@ -1750,7 +1752,7 @@ public class Program
 		return storiesCount;
 	}
 
-	private static async Task<int> DownloadArchived(IDownloadContext downloadContext, KeyValuePair<bool, Dictionary<string, int>> hasSelectedUsersKVP, KeyValuePair<string, int> user, int archivedCount, string path)
+	private static async Task<int> DownloadArchived(IDownloadContext downloadContext, KeyValuePair<bool, Dictionary<string, long>> hasSelectedUsersKVP, KeyValuePair<string, long> user, int archivedCount, string path)
 	{
 		Log.Debug($"Calling DownloadArchived - {user.Key}");
 
@@ -1883,7 +1885,7 @@ public class Program
 		return archivedCount;
 	}
 
-	private static async Task<int> DownloadFreePosts(IDownloadContext downloadContext, KeyValuePair<bool, Dictionary<string, int>> hasSelectedUsersKVP, KeyValuePair<string, int> user, int postCount, string path)
+	private static async Task<int> DownloadFreePosts(IDownloadContext downloadContext, KeyValuePair<bool, Dictionary<string, long>> hasSelectedUsersKVP, KeyValuePair<string, long> user, int postCount, string path)
 	{
 		Log.Debug($"Calling DownloadFreePosts - {user.Key}");
 
@@ -2023,7 +2025,7 @@ public class Program
 		return postCount;
 	}
 
-	private static async Task<int> DownloadPaidPosts(IDownloadContext downloadContext, KeyValuePair<bool, Dictionary<string, int>> hasSelectedUsersKVP, KeyValuePair<string, int> user, int paidPostCount, string path)
+	private static async Task<int> DownloadPaidPosts(IDownloadContext downloadContext, KeyValuePair<bool, Dictionary<string, long>> hasSelectedUsersKVP, KeyValuePair<string, long> user, int paidPostCount, string path)
 	{
         Log.Debug($"Calling DownloadPaidPosts - {user.Key}");
 
@@ -2156,7 +2158,7 @@ public class Program
 		return paidPostCount;
 	}
 
-	private static async Task<int> DownloadPaidPostsPurchasedTab(IDownloadContext downloadContext, PaidPostCollection purchasedPosts, KeyValuePair<string, int> user, int paidPostCount, string path, Dictionary<string, int> users)
+	private static async Task<int> DownloadPaidPostsPurchasedTab(IDownloadContext downloadContext, PaidPostCollection purchasedPosts, KeyValuePair<string, long> user, int paidPostCount, string path, Dictionary<string, long> users)
 	{
 		int oldPaidPostCount = 0;
 		int newPaidPostCount = 0;
@@ -2280,7 +2282,7 @@ public class Program
 		return paidPostCount;
 	}
 
-	private static async Task<int> DownloadPaidMessagesPurchasedTab(IDownloadContext downloadContext, PaidMessageCollection paidMessageCollection, KeyValuePair<string, int> user, int paidMessagesCount, string path, Dictionary<string, int> users)
+	private static async Task<int> DownloadPaidMessagesPurchasedTab(IDownloadContext downloadContext, PaidMessageCollection paidMessageCollection, KeyValuePair<string, long> user, int paidMessagesCount, string path, Dictionary<string, long> users)
 	{
 		int oldPaidMessagesCount = 0;
 		int newPaidMessagesCount = 0;
@@ -2405,7 +2407,7 @@ public class Program
 		return paidMessagesCount;
 	}
 
-	private static async Task<int> DownloadStreams(IDownloadContext downloadContext, KeyValuePair<bool, Dictionary<string, int>> hasSelectedUsersKVP, KeyValuePair<string, int> user, int streamsCount, string path)
+	private static async Task<int> DownloadStreams(IDownloadContext downloadContext, KeyValuePair<bool, Dictionary<string, long>> hasSelectedUsersKVP, KeyValuePair<string, long> user, int streamsCount, string path)
 	{
 		Log.Debug($"Calling DownloadStreams - {user.Key}");
 
@@ -2544,7 +2546,7 @@ public class Program
 		return streamsCount;
 	}
 
-	private static async Task<int> DownloadPaidMessage(IDownloadContext downloadContext, KeyValuePair<bool, Dictionary<string, int>> hasSelectedUsersKVP, string username, int paidMessagesCount, string path, long message_id)
+	private static async Task<int> DownloadPaidMessage(IDownloadContext downloadContext, KeyValuePair<bool, Dictionary<string, long>> hasSelectedUsersKVP, string username, int paidMessagesCount, string path, long message_id)
 	{
 		Log.Debug($"Calling DownloadPaidMessage - {username}");
 
@@ -2674,7 +2676,7 @@ public class Program
 		return paidMessagesCount;
 	}
 
-	private static async Task DownloadSinglePost(IDownloadContext downloadContext, long post_id, string path, Dictionary<string, int> users)
+	private static async Task DownloadSinglePost(IDownloadContext downloadContext, long post_id, string path, Dictionary<string, long> users)
 	{
 		Log.Debug($"Calling DownloadSinglePost - {post_id.ToString()}");
 
@@ -2792,10 +2794,10 @@ public class Program
 		}
 	}
 
-	public static async Task<(bool IsExit, Dictionary<string, int>? selectedUsers, Entities.Config? updatedConfig)> HandleUserSelection(APIHelper apiHelper, Entities.Config currentConfig, Dictionary<string, int> users, Dictionary<string, int> lists)
+	public static async Task<(bool IsExit, Dictionary<string, long>? selectedUsers, Entities.Config? updatedConfig)> HandleUserSelection(APIHelper apiHelper, Entities.Config currentConfig, Dictionary<string, long> users, Dictionary<string, long> lists)
 	{
 		bool hasSelectedUsers = false;
-		Dictionary<string, int> selectedUsers = new Dictionary<string, int>();
+		Dictionary<string, long> selectedUsers = new Dictionary<string, long>();
 
 		while (!hasSelectedUsers)
 		{
@@ -2836,7 +2838,7 @@ public class Program
 							List<string> listUsernames = new();
 							foreach (var item in listSelection)
 							{
-								int listId = lists[item.Replace("[red]", "").Replace("[/]", "")];
+                                long listId = lists[item.Replace("[red]", "").Replace("[/]", "")];
 								List<string> usernames = await apiHelper.GetListUsers($"/lists/{listId}/users", config);
 								foreach (string user in usernames)
 								{
@@ -2876,11 +2878,11 @@ public class Program
 					}
 					break;
 				case "[red]Download Single Post[/]":
-					return (true, new Dictionary<string, int> { { "SinglePost", 0 } }, currentConfig);
+					return (true, new Dictionary<string, long> { { "SinglePost", 0 } }, currentConfig);
 				case "[red]Download Single Paid Message[/]":
-					return (true, new Dictionary<string, int> { { "SingleMessage", 0 } }, currentConfig);
+					return (true, new Dictionary<string, long> { { "SingleMessage", 0 } }, currentConfig);
 				case "[red]Download Purchased Tab[/]":
-					return (true, new Dictionary<string, int> { { "PurchasedTab", 0 } }, currentConfig);
+					return (true, new Dictionary<string, long> { { "PurchasedTab", 0 } }, currentConfig);
 				case "[red]Edit config.conf[/]":
 					while (true)
 					{
@@ -3050,7 +3052,7 @@ public class Program
 						currentConfig = newConfig;
 						if (configChanged)
 						{
-							return (true, new Dictionary<string, int> { { "ConfigChanged", 0 } }, currentConfig);
+							return (true, new Dictionary<string, long> { { "ConfigChanged", 0 } }, currentConfig);
 						}
 						break;
 					}
@@ -3204,7 +3206,7 @@ public class Program
 
 						if (configChanged)
 						{
-							return (true, new Dictionary<string, int> { { "ConfigChanged", 0 } }, currentConfig);
+							return (true, new Dictionary<string, long> { { "ConfigChanged", 0 } }, currentConfig);
 						}
 
 						break;
@@ -3230,7 +3232,7 @@ public class Program
 		return (true, selectedUsers, currentConfig); // Return true to indicate selected users
 	}
 
-	public static List<string> GetMainMenuOptions(Dictionary<string, int> users, Dictionary<string, int> lists)
+	public static List<string> GetMainMenuOptions(Dictionary<string, long> users, Dictionary<string, long> lists)
 	{
 		if (lists.Count > 0)
 		{

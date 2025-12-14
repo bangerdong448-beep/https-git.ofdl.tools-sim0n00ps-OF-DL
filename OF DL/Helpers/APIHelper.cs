@@ -295,11 +295,11 @@ public class APIHelper : IAPIHelper
     }
 
 
-    public async Task<Dictionary<string, int>?> GetAllSubscriptions(Dictionary<string, string> getParams, string endpoint, bool includeRestricted, IDownloadConfig config)
+    public async Task<Dictionary<string, long>?> GetAllSubscriptions(Dictionary<string, string> getParams, string endpoint, bool includeRestricted, IDownloadConfig config)
     {
         try
         {
-            Dictionary<string, int> users = new();
+            Dictionary<string, long> users = new();
             Subscriptions subscriptions = new();
 
             Log.Debug("Calling GetAllSubscrptions");
@@ -359,7 +359,7 @@ public class APIHelper : IAPIHelper
         return null;
     }
 
-    public async Task<Dictionary<string, int>?> GetActiveSubscriptions(string endpoint, bool includeRestricted, IDownloadConfig config)
+    public async Task<Dictionary<string, long>?> GetActiveSubscriptions(string endpoint, bool includeRestricted, IDownloadConfig config)
     {
         Dictionary<string, string> getParams = new()
         {
@@ -373,7 +373,7 @@ public class APIHelper : IAPIHelper
     }
 
 
-    public async Task<Dictionary<string, int>?> GetExpiredSubscriptions(string endpoint, bool includeRestricted, IDownloadConfig config)
+    public async Task<Dictionary<string, long>?> GetExpiredSubscriptions(string endpoint, bool includeRestricted, IDownloadConfig config)
     {
 
         Dictionary<string, string> getParams = new()
@@ -390,7 +390,7 @@ public class APIHelper : IAPIHelper
     }
 
 
-    public async Task<Dictionary<string, int>> GetLists(string endpoint, IDownloadConfig config)
+    public async Task<Dictionary<string, long>> GetLists(string endpoint, IDownloadConfig config)
     {
         Log.Debug("Calling GetLists");
 
@@ -404,7 +404,7 @@ public class APIHelper : IAPIHelper
                 { "limit", "50" },
                 { "format", "infinite" }
             };
-            Dictionary<string, int> lists = new();
+            Dictionary<string, long> lists = new();
             while (true)
             {
                 string? body = await BuildHeaderAndExecuteRequests(getParams, endpoint, new HttpClient());
@@ -2067,13 +2067,13 @@ public class APIHelper : IAPIHelper
         return null;
     }
 
-    public async Task<Dictionary<string, int>> GetPurchasedTabUsers(string endpoint, IDownloadConfig config, Dictionary<string, int> users)
+    public async Task<Dictionary<string, long>> GetPurchasedTabUsers(string endpoint, IDownloadConfig config, Dictionary<string, long> users)
     {
         Log.Debug($"Calling GetPurchasedTabUsers - {endpoint}");
 
         try
         {
-            Dictionary<string, int> purchasedTabUsers = new();
+            Dictionary<string, long> purchasedTabUsers = new();
             Purchased purchased = new();
             int post_limit = 50;
             Dictionary<string, string> getParams = new()
@@ -2240,7 +2240,7 @@ public class APIHelper : IAPIHelper
         return null;
     }
 
-    public async Task<List<PurchasedTabCollection>> GetPurchasedTab(string endpoint, string folder, IDownloadConfig config, Dictionary<string, int> users)
+    public async Task<List<PurchasedTabCollection>> GetPurchasedTab(string endpoint, string folder, IDownloadConfig config, Dictionary<string, long> users)
     {
         Log.Debug($"Calling GetPurchasedTab - {endpoint}");
 

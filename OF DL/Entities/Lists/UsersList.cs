@@ -14,7 +14,7 @@ namespace OF_DL.Entities.Lists
 		public string header { get; set; }
 		public HeaderSize headerSize { get; set; }
 		public HeaderThumbs headerThumbs { get; set; }
-		public int? id { get; set; }
+		public long? id { get; set; }
 		public string name { get; set; }
 		public string username { get; set; }
 		public bool? canLookStory { get; set; }
@@ -92,7 +92,7 @@ namespace OF_DL.Entities.Lists
         public class Subscribe
 		{
 			public object id { get; set; }
-			public int? userId { get; set; }
+			public long? userId { get; set; }
 			public int? subscriberId { get; set; }
 			public DateTime? date { get; set; }
 			public int? duration { get; set; }
@@ -160,7 +160,7 @@ namespace OF_DL.Entities.Lists
 
 		public class SubscriptionBundle
 		{
-			public int? id { get; set; }
+			public long? id { get; set; }
 			public string? discount { get; set; }
 			public string? duration { get; set; }
 			public string? price { get; set; }
